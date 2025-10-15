@@ -4,568 +4,188 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelas IX C</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <style>
-        /* == PENGATURAN DASAR & WARNA == */
-        :root {
-            --primary-color: #7B66FF; /* Ungu lembut */
-            --secondary-color: #FF6B6B; /* Pink */
-            --accent-color: #4DCCBD; /* Teal/Mint */
-            --bg-light: #F4F7F6;
-            --bg-card: #FFFFFF;
-            --text-dark: #333333;
-            --text-light: #777777;
-            --border-radius: 16px;
-            --shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-        }
+        /* == SEMUA KODE CSS LAMA ANDA TETAP DI SINI, TIDAK PERLU DIUBAH == */
+        :root { --primary-color: #7B66FF; --secondary-color: #FF6B6B; --accent-color: #4DCCBD; --bg-light: #F4F7F6; --bg-card: #FFFFFF; --text-dark: #333333; --text-light: #777777; --border-radius: 16px; --shadow: 0 4px 20px rgba(0, 0, 0, 0.07); }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* == HEADER == */
-        .header-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 2rem;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        .header-card h1 {
-            color: var(--primary-color);
-            font-size: 2.5rem;
-        }
-        .header-card p {
-            color: var(--text-light);
-            font-size: 1.1rem;
-        }
-
-        /* == NAVIGASI TAB == */
-        .tabs-nav {
-            display: flex;
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 0.5rem;
-            margin-bottom: 2rem;
-            overflow-x: auto;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 1rem;
-            border: none;
-            background: transparent;
-            border-radius: 12px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-light);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-        }
-        .tab-btn.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 2px 10px rgba(123, 102, 255, 0.4);
-        }
-        
-        /* == KONTEN TAB == */
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-light); color: var(--text-dark); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header-card { background: var(--bg-card); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 2rem; text-align: center; margin-bottom: 2rem; }
+        .header-card h1 { color: var(--primary-color); font-size: 2.5rem; }
+        .header-card p { color: var(--text-light); font-size: 1.1rem; }
+        .tabs-nav { display: flex; background: var(--bg-card); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 0.5rem; margin-bottom: 2rem; overflow-x: auto; }
+        .tab-btn { flex: 1; padding: 1rem; border: none; background: transparent; border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.3s ease; white-space: nowrap; }
+        .tab-btn.active { background-color: var(--primary-color); color: white; box-shadow: 0 2px 10px rgba(123, 102, 255, 0.4); }
         .tab-content { display: none; }
         .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* == CSS UNTUK FITUR HITung MUNDUR == */
-        .countdown-wrapper {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 2rem;
-            text-align: center;
-            margin-top: 2.5rem;
-        }
-        .countdown-wrapper h2 {
-            margin-top: 0;
-            margin-bottom: 1.5rem;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-        }
-        #countdown-timer {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-        .time-box {
-            background: var(--bg-light);
-            padding: 1rem;
-            border-radius: 12px;
-            width: 100px;
-        }
-        .time-box span {
-            display: block;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-        .time-box small {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-dark);
-        }
-
-        /* -- Bagian Ringkasan -- */
-        .summary-grid, .structure-grid, .gallery-grid {
-            display: grid;
-            gap: 1.5rem;
-        }
+        .countdown-wrapper { background: var(--bg-card); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 2rem; text-align: center; margin-top: 2.5rem; }
+        .countdown-wrapper h2 { margin-top: 0; margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--primary-color); }
+        #countdown-timer { display: flex; justify-content: center; gap: 1rem; }
+        .time-box { background: var(--bg-light); padding: 1rem; border-radius: 12px; width: 100px; text-align: center; }
+        .time-box span { display: block; font-size: 2.5rem; font-weight: 700; color: var(--text-dark); }
+        .time-box small { font-size: 0.9rem; color: var(--text-light); }
+        h2 { font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--text-dark); }
+        .summary-grid, .structure-grid, .gallery-grid, .piket-grid, .info-grid { display: grid; gap: 1.5rem; }
         .summary-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-        .summary-card, .structure-card {
-            padding: 1.5rem;
-            border-radius: var(--border-radius);
-            text-align: center;
-            box-shadow: var(--shadow);
-        }
+        .piket-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .info-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .info-card { background: var(--bg-card); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); border-left: 5px solid var(--accent-color); }
+        .info-card h3 { color: var(--primary-color); margin-top: 0; }
+        .info-card small { color: var(--text-light); }
+        .summary-card, .structure-card { padding: 1.5rem; border-radius: var(--border-radius); text-align: center; box-shadow: var(--shadow); }
         .summary-card { background: linear-gradient(135deg, var(--accent-color), #86e3ce); color: white; }
         .summary-card .number { font-size: 3rem; font-weight: 700; }
         .summary-card .label { font-size: 1rem; font-weight: 500; }
-
         .structure-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
         .structure-card { background: var(--bg-card); }
-        .structure-card .role {
-            font-weight: 700;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            color: white;
-            margin-bottom: 1rem;
-            display: inline-block;
-        }
+        .structure-card .role { font-weight: 700; padding: 0.5rem 1rem; border-radius: 8px; color: white; margin-bottom: 1rem; display: inline-block; }
         .structure-card .name { font-weight: 600; }
-        .role.ketua { background: var(--secondary-color); }
-        .role.wakil { background: #FFA07A; } /* Light Salmon */
-        .role.sekretaris { background: var(--accent-color); }
-        .role.bendahara { background: #9370DB; } /* Medium Purple */
-
-        /* -- Bagian Jadwal -- */
-        .schedule-table-wrapper {
-            overflow-x: auto;
-            background: var(--bg-card);
-            padding: 1rem;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-        .schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: center;
-        }
-        .schedule-table th, .schedule-table td {
-            padding: 1rem;
-            border: 1px solid var(--bg-light);
-        }
-        .schedule-table th {
-            background: var(--primary-color);
-            color: white;
-            font-weight: 600;
-        }
+        .role.ketua { background: var(--secondary-color); } .role.wakil { background: #FFA07A; } .role.sekretaris { background: var(--accent-color); } .role.bendahara { background: #9370DB; }
+        .schedule-table-wrapper { overflow-x: auto; background: var(--bg-card); padding: 1rem; border-radius: var(--border-radius); box-shadow: var(--shadow); }
+        .schedule-table { width: 100%; border-collapse: collapse; text-align: center; }
+        .schedule-table th, .schedule-table td { padding: 1rem; border: 1px solid var(--bg-light); }
+        .schedule-table th { background: var(--primary-color); color: white; font-weight: 600; }
         .schedule-table tr:nth-child(even) { background-color: #f9f9f9; }
-
-        /* -- Bagian Jadwal Piket -- */
-        .piket-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .piket-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 1.5rem;
-        }
-        .piket-card h3 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--bg-light);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
-        }
-        .piket-card ul {
-            list-style: none; /* Menghilangkan bulatan/angka */
-            padding-left: 0;
-        }
-        .piket-card li {
-            padding: 0.5rem 0;
-            border-bottom: 1px dashed #eee;
-        }
-        .piket-card li:last-child {
-            border-bottom: none;
-        }
-
-        /* -- Bagian Galeri -- */
+        .piket-card { background: var(--bg-card); border-radius: var(--border-radius); box-shadow: var(--shadow); padding: 1.5rem; }
+        .piket-card h3 { color: var(--primary-color); border-bottom: 2px solid var(--bg-light); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .piket-card ul { list-style: none; padding-left: 0; }
+        .piket-card li { padding: 0.5rem 0; border-bottom: 1px dashed #eee; }
+        .piket-card li:last-child { border-bottom: none; }
         .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .gallery-item img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        /* -- Fitur Unggulan: Lightbox -- */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 1001;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-        }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius); box-shadow: var(--shadow); cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .gallery-item img:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); }
+        .lightbox { display: none; position: fixed; z-index: 1001; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); justify-content: center; align-items: center; }
         .lightbox.show { display: flex; }
-        .lightbox-content {
-            max-width: 90%;
-            max-height: 85%;
-            animation: zoomIn 0.4s ease;
-        }
-        .lightbox-close {
-            position: absolute;
-            top: 20px; right: 30px;
-            color: white;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+        .lightbox-content { max-width: 90%; max-height: 85%; animation: zoomIn 0.4s ease; }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; }
         @keyframes zoomIn { from { transform: scale(0.5); } to { transform: scale(1); } }
-
-        /* == FOOTER / COPYRIGHT == */
-        footer {
-            text-align: center;
-            padding: 1.5rem 2rem;
-            margin-top: 2rem;
-            background-color: #34495e; /* Warna abu-abu gelap yang elegan */
-            color: var(--bg-light); /* Menggunakan warna teks terang dari variabel Anda */
-            }
-        /* == PEMUTAR MUSIK LATAR == */
-        #music-toggle-btn {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            width: 50px;
-            height: 50px;
-            background-color: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-            border: none;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s ease;
-            z-index: 1000;
-        }
-        #music-toggle-btn:hover {
-            transform: scale(1.1);
-        }
+        footer { text-align: center; padding: 1.5rem 2rem; margin-top: 2rem; background-color: #34495e; color: var(--bg-light); }
+        #music-toggle-btn { position: fixed; bottom: 20px; left: 20px; width: 50px; height: 50px; background-color: var(--primary-color); color: white; border-radius: 50%; border: none; box-shadow: var(--shadow); cursor: pointer; display: flex; justify-content: center; align-items: center; transition: transform 0.3s ease; z-index: 1000; }
+        #music-toggle-btn:hover { transform: scale(1.1); }
     </style>
 </head>
 <body>
     <div class="container">
-        <header class="header-card">
-            <h1>Kelas IX C</h1>
-            <p>SMP N 1 PADAMARA • Tahun Ajaran 2025/2026</p>
+        <header class="header-card" id="header-container">
+            <h1>Memuat...</h1>
         </header>
-
         <nav class="tabs-nav">
             <button class="tab-btn active" data-tab="ringkasan">Ringkasan</button>
             <button class="tab-btn" data-tab="jadwal">Jadwal</button>
+            <button class="tab-btn" data-tab="pengumuman">Pengumuman</button>
             <button class="tab-btn" data-tab="galeri">Galeri</button>
-            <button class="tab-btn" data-tab="lainnya">Lainnya</button>
         </nav>
-
         <main>
             <section id="ringkasan" class="tab-content active">
-                <div class="summary-grid">
-                    <div class="summary-card"><div class="number">32</div><div class="label">Total Siswa</div></div>
-                    <div class="summary-card"><div class="number">11</div><div class="label">Mata Pelajaran</div></div>
-                    <div class="summary-card"><div class="number">0</div><div class="label">Total Pengumuman</div></div>
-                    <div class="summary-card"><div class="number">0</div><div class="label">Total Kegiatan</div></div>
-                </div>
-
-                <div class="countdown-wrapper">
-                    <h2>Hitung Mundur Menuju Tahun Baru 2026</h2>
-                    <div id="countdown-timer">
-                        <div class="time-box">
-                            <span id="countdown-days">00</span>
-                            <small>Hari</small>
-                        </div>
-                        <div class="time-box">
-                            <span id="countdown-hours">00</span>
-                            <small>Jam</small>
-                        </div>
-                        <div class="time-box">
-                            <span id="countdown-minutes">00</span>
-                            <small>Menit</small>
-                        </div>
-                        <div class="time-box">
-                            <span id="countdown-seconds">00</span>
-                            <small>Detik</small>
-                        </div>
-                    </div>
-                </div>
+                <div class="summary-grid" id="summary-container"></div>
+                <div id="countdown-container"></div>
                 <h2 style="margin-top: 2.5rem;">Struktur Kelas</h2>
-                <div class="structure-grid">
-                    <div class="structure-card" style="grid-column: 1 / -1; background: #e8e4ff;">
-                        <div class="role" style="background: var(--primary-color);">Wali Kelas</div>
-                        <div class="name">Slamet D.R, S.Pd.</div>
-                    </div>
-                    <div class="structure-card"><div class="role ketua">Ketua Kelas</div><div class="name">Alif Fatan M</div></div>
-                    <div class="structure-card"><div class="role wakil">Wakil Ketua</div><div class="name">Ihda Aufa A</div></div>
-                    <div class="structure-card"><div class="role sekretaris">Sekretaris 1</div><div class="name">Zahra Dinda F.K</div></div>
-                    <div class="structure-card"><div class="role sekretaris">Sekretaris 2</div><div class="name">Alya Nabila Z.F</div></div>
-                    <div class="structure-card"><div class="role bendahara">Bendahara 1</div><div class="name">Mutia Rahmatul F</div></div>
-                    <div class="structure-card"><div class="role bendahara">Bendahara 2</div><div class="name">Sofie Anastiti</div></div>
-                </div>
+                <div class="structure-grid" id="struktur-container"></div>
             </section>
-
             <section id="jadwal" class="tab-content">
                 <h2>Jadwal Pelajaran</h2>
                 <div class="schedule-table-wrapper">
                     <table class="schedule-table">
-                        <thead>
-                            <tr><th>Jam</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th><th>Sabtu</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1</td><td>Upacara</td><td>Ppkn</td><td>Seni Musik</td><td>Pai</td><td>Pembiasaan</td><td>Ipa</td></tr>
-                            <tr><td>2</td><td>Matematika</td><td>Ppkn</td><td>Seni Musik</td><td>Pai</td><td>Bk</td><td>Ipa</td></tr>
-                            <tr><td>3</td><td>Matematika</td><td>Ppkn</td><td>Seni Musik</td><td>Pai</td><td>Informatika</td><td>B.Inggris</td></tr>
-                            <tr><td>4</td><td>Matematika</td><td>Matematika</td><td>Ips</td><td>Pjok</td><td>Informatika</td><td>B.Inggris</td></tr>
-                            <tr><td>5</td><td>B.Jawa</td><td>Matematika</td><td>Ips</td><td>Pjok</td><td>Informatika</td><td>B.Indonesia</td></tr>
-                            <tr><td>6</td><td>B.Jawa</td><td>Ipa</td><td>B.Indonesia</td><td>Pjok</td><td>-</td><td>B.Indonesia</td></tr>
-                            <tr><td>7</td><td>Ips</td><td>Ipa</td><td>B.Indonesia</td><td>B.Inggris</td><td>-</td><td>B.Indonesia</td></tr>
-                            <tr><td>8</td><td>Ips</td><td>Ipa</td><td>B.Indonesia</td><td>B.Inggris</td><td>-</td><td>-</td></tr>
-                        </tbody>
+                        <thead><tr><th>Jam</th><th>Senin</th><th>Selasa</th><th>Rabu</th><th>Kamis</th><th>Jumat</th><th>Sabtu</th></tr></thead>
+                        <tbody id="jadwal-pelajaran-body"></tbody>
                     </table>
                 </div>
-
                 <h2 style="margin-top: 3rem;">Jadwal Piket Kelas</h2>
-                <div class="piket-grid">
-                    <div class="piket-card">
-                        <h3>Senin</h3>
-                        <ul>
-                            <li>Alif Fatan M</li>
-                            <li>Ihda Aufa A</li>
-                            <li>Zahra Dinda</li>
-                            <li>Alya Nabila</li>
-                            <li>Mutia Rahmatul F</li>
-                        </ul>
-                    </div>
-                    <div class="piket-card">
-                        <h3>Selasa</h3>
-                        <ul>
-                            <li>Sofie Anastiti</li>
-                            <li>Nama Siswa 7</li>
-                            <li>Nama Siswa 8</li>
-                            <li>Nama Siswa 9</li>
-                            <li>Nama Siswa 10</li>
-                        </ul>
-                    </div>
-                    <div class="piket-card">
-                        <h3>Rabu</h3>
-                        <ul>
-                            <li>Nama Siswa 11</li>
-                            <li>Nama Siswa 12</li>
-                            <li>Nama Siswa 13</li>
-                            <li>Nama Siswa 14</li>
-                            <li>Nama Siswa 15</li>
-                        </ul>
-                    </div>
-                    <div class="piket-card">
-                        <h3>Kamis</h3>
-                        <ul>
-                            <li>Nama Siswa 16</li>
-                            <li>Nama Siswa 17</li>
-                            <li>Nama Siswa 18</li>
-                            <li>Nama Siswa 19</li>
-                            <li>Nama Siswa 20</li>
-                        </ul>
-                    </div>
-                    <div class="piket-card">
-                        <h3>Jumat</h3>
-                        <ul>
-                            <li>Nama Siswa 21</li>
-                            <li>Nama Siswa 22</li>
-                            <li>Nama Siswa 23</li>
-                            <li>Nama Siswa 24</li>
-                            <li>Nama Siswa 25</li>
-                        </ul>
-                    </div>
-                    <div class="piket-card">
-                        <h3>Sabtu</h3>
-                        <ul>
-                            <li>Nama Siswa 26</li>
-                            <li>Nama Siswa 27</li>
-                            <li>Nama Siswa 28</li>
-                            <li>Nama Siswa 29</li>
-                            <li>Nama Siswa 30</li>
-                        </ul>
-                    </div>
-                </div>
+                <div class="piket-grid" id="jadwal-piket-container"></div>
             </section>
-
+            <section id="pengumuman" class="tab-content">
+                <h2>Pengumuman Kelas</h2>
+                <div class="info-grid" id="pengumuman-container"></div>
+            </section>
             <section id="galeri" class="tab-content">
                 <h2>Galeri Kelas</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?classroom,students" alt="Kegiatan 1"></div>
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?students,studying" alt="Kegiatan 2"></div>
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?school,event" alt="Kegiatan 3"></div>
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?library,students" alt="Kegiatan 4"></div>
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?teenagers,laughing" alt="Kegiatan 5"></div>
-                    <div class="gallery-item"><img src="https://source.unsplash.com/500x500/?school,sports" alt="Kegiatan 6"></div>
-                </div>
-            </section>
-
-            <section id="lainnya" class="tab-content">
-                <h2>Info Lainnya</h2>
-                <p>Website Ini Masih Dalam Tahap Pengembangan,Jika Terdapat Bug Atau Kesalahan Lapor Di po7097769@gmail.com!.</p>
+                <div class="gallery-grid" id="galeri-container"></div>
             </section>
         </main>
     </div>
-    <footer>
-        <p>&copy; 2025 Kelas IX C | Dibuat dengan semangat kebersamaan.</p>
-        
-        <audio id="background-music" src="AhaTik_original sound - BanguizJason5_1756613640566.mp3" loop></audio>
+    <footer id="footer-container"></footer>
+    <audio id="background-music" loop></audio>
     <button id="music-toggle-btn" title="Putar Musik">
         <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
     </button>
-    </footer>
     <div id="lightbox" class="lightbox">
         <span class="lightbox-close">&times;</span>
         <img class="lightbox-content" id="lightbox-img">
     </div>
-
     <script>
-        // === FUNGSI PEMUTAR MUSIK LATAR ===
-        const music = document.getElementById('background-music');
-        const musicBtn = document.getElementById('music-toggle-btn');
-        const iconPlay = document.getElementById('icon-play');
-        const iconPause = document.getElementById('icon-pause');
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Ambil semua data dari file JSON
+                const res = await fetch('/data.json');
+                if (!res.ok) throw new Error('File data.json tidak ditemukan.');
+                const data = await res.json();
 
-        musicBtn.addEventListener('click', () => {
-            if (music.paused) {
-                music.play();
-                iconPlay.style.display = 'none';
-                iconPause.style.display = 'block';
-                musicBtn.title = "Jeda Musik";
-            } else {
-                music.pause();
-                iconPlay.style.display = 'block';
-                iconPause.style.display = 'none';
-                musicBtn.title = "Putar Musik";
+                // Isi semua konten
+                document.getElementById('header-container').innerHTML = `<h1>${data.nama_kelas}</h1><p>${data.nama_sekolah} • Tahun Ajaran ${data.tahun_ajaran}</p>`;
+                document.getElementById('summary-container').innerHTML = data.kartu_ringkasan.map(card => `<div class="summary-card"><div class="number">${card.angka}</div><div class="label">${card.label}</div></div>`).join('');
+                document.getElementById('countdown-container').innerHTML = `<div class="countdown-wrapper"><h2>${data.countdown.judul}</h2><div id="countdown-timer"><div class="time-box"><span id="countdown-days">00</span><small>Hari</small></div><div class="time-box"><span id="countdown-hours">00</span><small>Jam</small></div><div class="time-box"><span id="countdown-minutes">00</span><small>Menit</small></div><div class="time-box"><span id="countdown-seconds">00</span><small>Detik</small></div></div></div>`;
+                document.getElementById('struktur-container').innerHTML = data.struktur_kelas.map(item => `<div class="structure-card" style="${item.posisi === 'Wali Kelas' ? 'grid-column: 1 / -1; background: #e8e4ff;' : ''}"><div class="role" style="background:${item.warna}">${item.posisi}</div><div class="name">${item.nama}</div></div>`).join('');
+                document.getElementById('jadwal-pelajaran-body').innerHTML = data.jadwal_pelajaran.map(row => `<tr><td>${row.jam}</td><td>${row.senin}</td><td>${row.selasa}</td><td>${row.rabu}</td><td>${row.kamis}</td><td>${row.jumat}</td><td>${row.sabtu}</td></tr>`).join('');
+                document.getElementById('jadwal-piket-container').innerHTML = data.jadwal_piket.map(day => `<div class="piket-card"><h3>${day.hari}</h3><ul>${day.nama.map(name => `<li>${name}</li>`).join('')}</ul></div>`).join('');
+                document.getElementById('pengumuman-container').innerHTML = data.pengumuman.reverse().map(item => `<div class="info-card"><h3>${item.judul}</h3><small>${new Date(item.tanggal).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})}</small><p>${item.isi}</p></div>`).join('');
+                document.getElementById('galeri-container').innerHTML = data.galeri.reverse().map(item => `<div class="gallery-item"><img src="${item.gambar}" alt="${item.deskripsi}"></div>`).join('');
+                document.getElementById('footer-container').innerHTML = `<p>${data.teks_footer}</p>`;
+                document.getElementById('background-music').src = data.link_musik;
+                
+                // Inisialisasi fitur interaktif setelah konten dimuat
+                initCountdown(data.countdown.tanggal_target);
+                initMusicPlayer();
+                initTabs();
+                initLightbox();
+
+            } catch (error) {
+                console.error("Gagal memuat data utama:", error);
+                document.body.innerHTML = '<h1>Gagal memuat data.</h1> <p>Pastikan Anda sudah mempublikasikan konten pertama dari halaman admin.</p>';
             }
         });
-        
-        // === FUNGSI HITUNG MUNDUR (COUNTDOWN) ===
-        const countdownTimer = document.getElementById('countdown-timer');
-        const daysEl = document.getElementById('countdown-days');
-        const hoursEl = document.getElementById('countdown-hours');
-        const minutesEl = document.getElementById('countdown-minutes');
-        const secondsEl = document.getElementById('countdown-seconds');
 
-        // PENTING: Ganti tanggal di bawah ini dengan tanggal acara Anda
-        const tanggalTarget = "January 1, 2026 00:00:00";
-
-        function updateCountdown() {
-            const targetDate = new Date(tanggalTarget).getTime();
-            const now = new Date().getTime();
-            const distance = targetDate - now;
-
-            if (distance < 0) {
-                clearInterval(countdownInterval);
-                countdownTimer.innerHTML = '<h3 style="color: var(--secondary-color);">Selamat Tahun Baru!</h3>';
-                return;
-            }
-
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            daysEl.innerText = days < 10 ? '0' + days : days;
-            hoursEl.innerText = hours < 10 ? '0' + hours : hours;
-            minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
-            secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
+        function initCountdown(tanggalTarget) {
+            const countdownTimer = document.getElementById('countdown-timer');
+            if(!countdownTimer) return;
+            const daysEl = document.getElementById('countdown-days'), hoursEl = document.getElementById('countdown-hours'), minutesEl = document.getElementById('countdown-minutes'), secondsEl = document.getElementById('countdown-seconds');
+            const interval = setInterval(() => {
+                const distance = new Date(tanggalTarget).getTime() - new Date().getTime();
+                if (distance < 0) { clearInterval(interval); countdownTimer.innerHTML = '<h3 style="color: var(--secondary-color);">Waktunya Telah Tiba!</h3>'; return; }
+                daysEl.innerText = String(Math.floor(distance / 86400000)).padStart(2, '0');
+                hoursEl.innerText = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+                minutesEl.innerText = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+                secondsEl.innerText = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+            }, 1000);
         }
-
-        const countdownInterval = setInterval(updateCountdown, 1000);
-        if(countdownTimer) {
-          updateCountdown();
-        }
-
-        
-        // === FUNGSI NAVIGASI TAB ===
-        const tabs = document.querySelectorAll('.tab-btn');
-        const contents = document.querySelectorAll('.tab-content');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // Hapus kelas 'active' dari semua tab dan konten
-                tabs.forEach(item => item.classList.remove('active'));
-                contents.forEach(item => item.classList.remove('active'));
-
-                // Tambahkan kelas 'active' ke tab yang diklik dan konten yang sesuai
-                tab.classList.add('active');
-                const targetContent = document.getElementById(tab.dataset.tab);
-                if (targetContent) {
-                    targetContent.classList.add('active');
-                }
+        function initMusicPlayer() {
+            const music = document.getElementById('background-music'), musicBtn = document.getElementById('music-toggle-btn'), iconPlay = document.getElementById('icon-play'), iconPause = document.getElementById('icon-pause');
+            if(!musicBtn) return;
+            musicBtn.addEventListener('click', () => {
+                if (music.paused) { music.play(); iconPlay.style.display = 'none'; iconPause.style.display = 'block'; }
+                else { music.pause(); iconPlay.style.display = 'block'; iconPause.style.display = 'none'; }
             });
-        });
-
-        // === FUNGSI LIGHTBOX GALERI ===
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const galleryImages = document.querySelectorAll('.gallery-item img');
-        const lightboxClose = document.querySelector('.lightbox-close');
-
-        galleryImages.forEach(img => {
-            img.addEventListener('click', () => {
-                lightbox.classList.add('show');
-                lightboxImg.src = img.src;
-           
- });
-        });
-
-        lightboxClose.addEventListener('click', () => {
-            lightbox.classList.remove('show');
-        });
-
-        // Menutup lightbox saat mengklik area gelap
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                lightbox.classList.remove('show');
-            }
-        });
+        }
+        function initTabs() {
+            const tabs = document.querySelectorAll('.tab-btn'), contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => item.classList.remove('active'));
+                    contents.forEach(item => item.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+        }
+        function initLightbox() {
+            const lightbox = document.getElementById('lightbox'), lightboxImg = document.getElementById('lightbox-img'), lightboxClose = document.querySelector('.lightbox-close');
+            document.addEventListener('click', e => { if (e.target.closest('.gallery-item img')) { lightbox.classList.add('show'); lightboxImg.src = e.target.src; } });
+            if(lightboxClose) lightboxClose.addEventListener('click', () => lightbox.classList.remove('show'));
+            if(lightbox) lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('show'); });
+        }
     </script>
 </body>
-    </html>
+</html>
